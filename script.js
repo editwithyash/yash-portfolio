@@ -1,0 +1,85 @@
+const $ = id => document.getElementById(id);
+document.title = SITE.name + " — Video Editor";
+$("brand").textContent = SITE.name;
+$("service-title").textContent = SITE.serviceTitle;
+SITE.services.forEach(copy => {
+  const p = document.createElement("p");
+  p.textContent = copy;
+  $("service-copy").append(p);
+});
+$("best").textContent = SITE.best;
+$("bio").textContent = SITE.bio;
+$("email").textContent = SITE.email;
+$("email").href = "mailto:" + SITE.email;
+$("drive").href = SITE.drive;
+const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9L6 21z"/></svg>';
+function showProject(project) {
+  $("media").replaceChildren();
+  $("player-title").textContent = project.title;
+  if (project.video) {
+    const video = document.createElement("video");
+    video.src = project.video;
+    video.controls = true;
+    video.playsInline = true;
+    $("media").append(video);
+  } else if (project.embed) {
+    const frame = document.createElement("iframe");
+    frame.src = project.embed;
+    frame.title = project.title;
+    frame.allowFullscreen = true;
+    $("media").append(frame);
+    if (project.driveId) {
+      const link = document.createElement("a");
+      link.href = "https://drive.google.com/file/d/" + project.driveId + "/view";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Open in Google Drive ↗";
+      $("media").append(link);
+    }
+  } else {
+    const p = document.createElement("p");
+    p.textContent = "This is a sample card. Add your video link in data.js.";
+    $("media").append(p);
+  }
+  $("player").showModal();
+}
+function render(category) {
+  $("grid").replaceChildren();
+  const projects = PROJECTS.filter(p => category === CATEGORIES[0] || p.category === category);
+  $("empty").hidden = projects.length > 0;
+  document.querySelectorAll("#filters button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.textContent === category));
+  });
+  projects.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    const button = document.createElement("button");
+    button.className = "preview";
+    button.setAttribute("aria-label", "Play " + p.title);
+    const img = document.createElement("img");
+    img.src = p.driveId ? "https://drive.google.com/thumbnail?id=" + p.driveId + "&sz=w800" : p.thumbnail;
+    img.addEventListener("error", () => { img.src = p.thumbnail; }, { once: true });
+    img.alt = "";
+    const icon = document.createElement("span");
+    icon.className = "play";
+    icon.innerHTML = playIcon;
+    button.append(img, icon);
+    button.addEventListener("click", () => showProject(p));
+    const title = document.createElement("h3");
+    title.textContent = p.title;
+    card.append(button, title);
+    $("grid").append(card);
+  });
+}
+CATEGORIES.forEach(category => {
+  const button = document.createElement("button");
+  button.textContent = category;
+  button.addEventListener("click", () => render(category));
+  $("filters").append(button);
+});
+$("close").addEventListener("click", () => $("player").close());
+$("player").addEventListener("close", () => $("media").replaceChildren());
+$("player").addEventListener("click", e => {
+  if (e.target === $("player")) $("player").close();
+});
+render(CATEGORIES[0]);
