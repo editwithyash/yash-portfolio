@@ -24,7 +24,7 @@ const CATEGORIES = [
 const PROJECTS = [
   {
     "title": "vvvv",
-    "category": "Motion graphics",
+    "category": "Motion change",
     "driveId": "1jz_AkR2xYYZmzYj71J-rLfbKZCFSFlW1",
     "embed": "https://drive.google.com/file/d/1jz_AkR2xYYZmzYj71J-rLfbKZCFSFlW1/preview",
     "thumbnail": "assets/motion.svg"
