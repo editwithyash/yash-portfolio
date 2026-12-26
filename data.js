@@ -23,11 +23,11 @@ const CATEGORIES = [
 
 const PROJECTS = [
   {
-    "title": "kkkkkkkkkkkkkkk",
+    "title": "ingggggghdsfhsdjf'",
     "category": "Motion graphics",
+    "thumbnail": "assets/motion.svg",
     "driveId": "1jz_AkR2xYYZmzYj71J-rLfbKZCFSFlW1",
-    "embed": "https://drive.google.com/file/d/1jz_AkR2xYYZmzYj71J-rLfbKZCFSFlW1/preview",
-    "thumbnail": "assets/motion.svg"
+    "embed": "https://drive.google.com/file/d/1jz_AkR2xYYZmzYj71J-rLfbKZCFSFlW1/preview"
   },
   {
     "title": "Motion graphics · 02",
