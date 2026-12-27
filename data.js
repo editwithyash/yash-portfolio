@@ -9,7 +9,7 @@ const SITE = {
     "Motion Graphics | Custom animations, kinetic typography and polished visuals that bring your ideas to life."
   ],
   "best": "creators, brands, ads, YouTubers and podcasters.",
-  "bio": "Hey! I'm a video editor from Uttar Pradesh, India. I started editing when I was 18 and have worked with a few clients, including traders, YouTubers, and gaming creators."
+  "bio": "Hey! I’m a video editor based in Uttar Pradesh, India. I specialize in short-form content, engaging cuts, motion graphics, and storytelling. I’ve worked with traders, YouTubers, and gaming creators."
 };
 
 const CATEGORIES = [

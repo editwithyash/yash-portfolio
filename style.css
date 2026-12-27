@@ -63,3 +63,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 #services > p:last-child{font-size:15px;margin:22px 0 0;max-width:none}
 @media(max-width:900px){#service-copy.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.service-card{padding:22px}}
 @media(max-width:700px){#services{padding:36px 0}#service-copy.service-grid{grid-template-columns:1fr}.service-card h3{font-size:24px}}
+
+/* Keep the About heading aligned with the Services heading. */
+#about h2{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em;margin-bottom:20px}
