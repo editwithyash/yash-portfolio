@@ -28,6 +28,28 @@ $("email").textContent = SITE.email;
 $("email").href = "mailto:" + SITE.email;
 $("drive").href = SITE.drive;
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9L6 21z"/></svg>';
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const visiblePreviews = new Set();
+const player = $("player");
+function syncPreviews() {
+  $("grid").querySelectorAll("video").forEach(video => {
+    if (visiblePreviews.has(video) && !document.hidden && !player.open && !reducedMotion.matches) {
+      if (video.paused) video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  });
+}
+const previewObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) visiblePreviews.add(entry.target);
+    else visiblePreviews.delete(entry.target);
+  });
+  syncPreviews();
+}, { threshold: 0.35 }) : null;
+document.addEventListener("visibilitychange", syncPreviews);
+reducedMotion.addEventListener?.("change", syncPreviews);
+
 function showProject(project) {
   $("media").replaceChildren();
   $("player-title").textContent = project.title;
@@ -36,30 +58,28 @@ function showProject(project) {
     video.src = project.video;
     video.controls = true;
     video.playsInline = true;
+    video.loop = true;
+    video.preload = "auto";
+    video.style.cssText = "width:100%;max-height:72vh;object-fit:contain;background:#000";
     $("media").append(video);
+    player.showModal();
+    syncPreviews();
+    video.play().catch(() => {});
   } else if (project.embed) {
     const frame = document.createElement("iframe");
     frame.src = project.embed;
     frame.title = project.title;
     frame.allowFullscreen = true;
     $("media").append(frame);
-    if (project.driveId) {
-      const link = document.createElement("a");
-      link.href = "https://drive.google.com/file/d/" + project.driveId + "/view";
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Open in Google Drive ↗";
-      $("media").append(link);
-    }
-  } else {
-    const p = document.createElement("p");
-    p.textContent = "This is a sample card. Add your video link in data.js.";
-    $("media").append(p);
+    player.showModal();
+    syncPreviews();
   }
-  $("player").showModal();
 }
+
 function render(category) {
-  $("grid").querySelectorAll("video").forEach(v => { v.pause(); v._observer?.disconnect(); });
+  previewObserver?.disconnect();
+  $("grid").querySelectorAll("video").forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); });
+  visiblePreviews.clear();
   $("grid").replaceChildren();
   const projects = PROJECTS.filter(p => category === CATEGORIES[0] || p.category === category);
   $("empty").hidden = projects.length > 0;
@@ -73,40 +93,40 @@ function render(category) {
     button.className = "preview";
     button.setAttribute("aria-label", "Play " + p.title);
     const img = document.createElement("img");
-    img.src = p.driveId ? "https://drive.google.com/thumbnail?id=" + p.driveId + "&sz=w800" : p.thumbnail;
-    img.addEventListener("error", () => { img.src = p.thumbnail; }, { once: true });
+    img.src = p.thumbnail;
     img.alt = "";
     const icon = document.createElement("span");
     icon.className = "play";
     icon.innerHTML = playIcon;
-    if (p === PROJECTS[0]) {
+    if (p.video) {
       const video = document.createElement("video");
-      video.src = p.video;
-      video.muted = true;
       video.defaultMuted = true;
+      video.muted = true;
       video.loop = true;
       video.playsInline = true;
-      video.preload = "metadata";
+      video.preload = "none";
+      video.poster = p.thumbnail;
+      video.src = p.video;
       video.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+      video.setAttribute("aria-hidden", "true");
+      video.addEventListener("error", () => {
+        visiblePreviews.delete(video);
+        previewObserver?.unobserve(video);
+        video.replaceWith(img);
+      }, {once:true});
       button.append(video, icon);
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              video.play().catch(() => {});
-            } else video.pause();
-          });
-        }, {threshold: 0.35});
-        observer.observe(video);
-        video._observer = observer;
-      }
-    } else button.append(img, icon);
+      if (previewObserver) previewObserver.observe(video);
+      else visiblePreviews.add(video);
+    } else {
+      button.append(img, icon);
+    }
     button.addEventListener("click", () => showProject(p));
     const title = document.createElement("h3");
     title.textContent = p.title;
     card.append(button, title);
     $("grid").append(card);
   });
+  syncPreviews();
 }
 CATEGORIES.forEach(category => {
   const button = document.createElement("button");
@@ -114,10 +134,13 @@ CATEGORIES.forEach(category => {
   button.addEventListener("click", () => render(category));
   $("filters").append(button);
 });
-$("close").addEventListener("click", () => $("player").close());
-$("player").addEventListener("close", () => $("media").replaceChildren());
-$("player").addEventListener("click", e => {
-  if (e.target === $("player")) $("player").close();
+$("close").addEventListener("click", () => player.close());
+player.addEventListener("close", () => {
+  $("media").querySelectorAll("video").forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); });
+  $("media").replaceChildren();
+  syncPreviews();
 });
-PROJECTS[0].video = "assets/assets/videos/1.mp4";
+player.addEventListener("click", e => {
+  if (e.target === player) player.close();
+});
 render(CATEGORIES[0]);

@@ -23,87 +23,63 @@ const CATEGORIES = [
 
 const PROJECTS = [
   {
-    "title": "motion graphics 02",
+    "title": "Motion graphics · 01",
     "category": "Motion graphics",
     "thumbnail": "assets/motion.svg",
-    "driveId": "1jz_AkR2xYYZmzYj71J-rLfbKZCFSFlW1",
-    "embed": "https://drive.google.com/file/d/1jz_AkR2xYYZmzYj71J-rLfbKZCFSFlW1/preview"
+    "video": "assets/motion%20graphics/1.mp4"
   },
   {
     "title": "Motion graphics · 02",
     "category": "Motion graphics",
     "thumbnail": "assets/motion.svg",
-    "driveId": "1Wb2ZCaIBYFIDmhntz8mRsa3ejHPgdeSq",
-    "embed": "https://drive.google.com/file/d/1Wb2ZCaIBYFIDmhntz8mRsa3ejHPgdeSq/preview"
+    "video": "assets/motion%20graphics/2.mp4"
   },
   {
     "title": "SaaS · 01",
     "category": "SaaS",
     "thumbnail": "assets/saas.svg",
-    "driveId": "1yIi7P2TBJadn2YahGIAkFqlklgk8N8xm",
-    "embed": "https://drive.google.com/file/d/1yIi7P2TBJadn2YahGIAkFqlklgk8N8xm/preview"
+    "video": "assets/saas/1.mp4"
   },
   {
     "title": "SaaS · 02",
     "category": "SaaS",
     "thumbnail": "assets/saas.svg",
-    "driveId": "1wuqwFIvjqgQjOLia3jbkaTXqxcHL577D",
-    "embed": "https://drive.google.com/file/d/1wuqwFIvjqgQjOLia3jbkaTXqxcHL577D/preview"
-  },
-  {
-    "title": "SaaS · 03",
-    "category": "SaaS",
-    "thumbnail": "assets/saas.svg",
-    "driveId": "1Fbt8oAje24jmkM4nlDHuEaHD83-IMHG1",
-    "embed": "https://drive.google.com/file/d/1Fbt8oAje24jmkM4nlDHuEaHD83-IMHG1/preview"
+    "video": "assets/saas/2.mp4"
   },
   {
     "title": "Color grading · 01",
     "category": "Color grading",
     "thumbnail": "assets/color.svg",
-    "driveId": "13DusXnMYtmqI24km3mqZ49HSX4irjBD0",
-    "embed": "https://drive.google.com/file/d/13DusXnMYtmqI24km3mqZ49HSX4irjBD0/preview"
+    "video": "assets/color-grading/1.mp4"
   },
   {
     "title": "Talking head · 01",
     "category": "Talking head",
     "thumbnail": "assets/talk.svg",
-    "driveId": "1v0cwKT_cZHGJP3k4LI-Pq_7cwHWaqM_-",
-    "embed": "https://drive.google.com/file/d/1v0cwKT_cZHGJP3k4LI-Pq_7cwHWaqM_-/preview"
+    "video": "assets/talkinghead/one%20talking.mp4"
   },
   {
-    "title": "Talking head · 02",
+    "title": "Faceless edit",
     "category": "Talking head",
     "thumbnail": "assets/talk.svg",
-    "driveId": "1JCghJ2_5G2QlgfuJoWQeXcWX4hDh9YhW",
-    "embed": "https://drive.google.com/file/d/1JCghJ2_5G2QlgfuJoWQeXcWX4hDh9YhW/preview"
-  },
-  {
-    "title": "Talking head · 03",
-    "category": "Talking head",
-    "thumbnail": "assets/talk.svg",
-    "driveId": "1Fp3ttGK_OJRMnfq3DThomOHV4gGOhRv4",
-    "embed": "https://drive.google.com/file/d/1Fp3ttGK_OJRMnfq3DThomOHV4gGOhRv4/preview"
+    "video": "assets/talkinghead/faceless%20edit.mp4"
   },
   {
     "title": "AI edit",
     "category": "Talking head",
     "thumbnail": "assets/talk.svg",
-    "driveId": "1XrDwzMTxwAJ6Gfu2D5GSzGvnG1zslmrT",
-    "embed": "https://drive.google.com/file/d/1XrDwzMTxwAJ6Gfu2D5GSzGvnG1zslmrT/preview"
+    "video": "assets/talkinghead/AI%20edit.mp4"
   },
   {
     "title": "Film edits · 01",
     "category": "Film edits",
     "thumbnail": "assets/film.svg",
-    "driveId": "1bRpC4W3oorLvOQzog2F5Ow6IRqqf74qX",
-    "embed": "https://drive.google.com/file/d/1bRpC4W3oorLvOQzog2F5Ow6IRqqf74qX/preview"
+    "video": "assets/film.edit/film%20edit_2.mp4"
   },
   {
-    "title": "Film edits · 02",
+    "title": "SFX edit",
     "category": "Film edits",
     "thumbnail": "assets/film.svg",
-    "driveId": "1PfgimKY9AIm-wHmXlKu9I5zniT1PJ50i",
-    "embed": "https://drive.google.com/file/d/1PfgimKY9AIm-wHmXlKu9I5zniT1PJ50i/preview"
+    "video": "assets/film.edit/sfx%20edit.mp4"
   }
 ];
