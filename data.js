@@ -26,60 +26,70 @@ const PROJECTS = [
     "title": "Motion graphics · 01",
     "category": "Motion graphics",
     "thumbnail": "assets/motion.svg",
-    "video": "assets/motion%20graphics/1.mp4"
+    "video": "assets/motion%20graphics/1.mp4",
+    "preview": "assets/preview-motion-01.mp4"
   },
   {
     "title": "Motion graphics · 02",
     "category": "Motion graphics",
     "thumbnail": "assets/motion.svg",
-    "video": "assets/motion%20graphics/2.mp4"
+    "video": "assets/motion%20graphics/2.mp4",
+    "preview": "assets/preview-motion-02.mp4"
   },
   {
     "title": "SaaS · 01",
     "category": "SaaS",
     "thumbnail": "assets/saas.svg",
-    "video": "assets/saas/1.mp4"
+    "video": "assets/saas/1.mp4",
+    "preview": "assets/preview-saas-01.mp4"
   },
   {
     "title": "SaaS · 02",
     "category": "SaaS",
     "thumbnail": "assets/saas.svg",
-    "video": "assets/saas/2.mp4"
+    "video": "assets/saas/2.mp4",
+    "preview": "assets/preview-saas-02.mp4"
   },
   {
     "title": "Color grading · 01",
     "category": "Color grading",
     "thumbnail": "assets/color.svg",
-    "video": "assets/color-grading/1.mp4"
+    "video": "assets/color-grading/1.mp4",
+    "preview": "assets/preview-color-01.mp4"
   },
   {
     "title": "Talking head · 01",
     "category": "Talking head",
     "thumbnail": "assets/talk.svg",
-    "video": "assets/talkinghead/one%20talking.mp4"
+    "video": "assets/talkinghead/one%20talking.mp4",
+    "preview": "assets/preview-talk-01.mp4"
   },
   {
     "title": "Faceless edit",
     "category": "Talking head",
     "thumbnail": "assets/talk.svg",
-    "video": "assets/talkinghead/faceless%20edit.mp4"
+    "video": "assets/talkinghead/faceless%20edit.mp4",
+    "preview": "assets/preview-faceless.mp4"
   },
   {
     "title": "AI edit",
     "category": "Talking head",
     "thumbnail": "assets/talk.svg",
-    "video": "assets/talkinghead/AI%20edit.mp4"
+    "video": "assets/talkinghead/AI%20edit.mp4",
+    "preview": "assets/preview-ai-edit.mp4"
   },
   {
     "title": "Film edits · 01",
     "category": "Film edits",
     "thumbnail": "assets/film.svg",
-    "video": "assets/film.edit/film%20edit_2.mp4"
+    "video": "assets/film.edit/film%20edit_2.mp4",
+    "preview": "assets/preview-film-01.mp4"
   },
   {
     "title": "SFX edit",
     "category": "Film edits",
     "thumbnail": "assets/film.svg",
-    "video": "assets/film.edit/sfx%20edit.mp4"
+    "video": "assets/film.edit/sfx%20edit.mp4",
+    "preview": "assets/preview-sfx.mp4"
   }
 ];

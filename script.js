@@ -106,7 +106,7 @@ function render(category) {
       video.playsInline = true;
       video.preload = "none";
       video.poster = p.thumbnail;
-      video.src = p.video;
+      video.src = p.preview || p.video;
       video.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
       video.setAttribute("aria-hidden", "true");
       video.addEventListener("error", () => {
