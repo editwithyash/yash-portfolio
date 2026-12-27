@@ -59,6 +59,7 @@ function showProject(project) {
   $("player").showModal();
 }
 function render(category) {
+  $("grid").querySelectorAll("video").forEach(v => { v.pause(); v._observer?.disconnect(); });
   $("grid").replaceChildren();
   const projects = PROJECTS.filter(p => category === CATEGORIES[0] || p.category === category);
   $("empty").hidden = projects.length > 0;
@@ -78,7 +79,28 @@ function render(category) {
     const icon = document.createElement("span");
     icon.className = "play";
     icon.innerHTML = playIcon;
-    button.append(img, icon);
+    if (p === PROJECTS[0]) {
+      const video = document.createElement("video");
+      video.src = p.video;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+      button.append(video, icon);
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              video.play().catch(() => {});
+            } else video.pause();
+          });
+        }, {threshold: 0.35});
+        observer.observe(video);
+        video._observer = observer;
+      }
+    } else button.append(img, icon);
     button.addEventListener("click", () => showProject(p));
     const title = document.createElement("h3");
     title.textContent = p.title;
@@ -97,4 +119,5 @@ $("player").addEventListener("close", () => $("media").replaceChildren());
 $("player").addEventListener("click", e => {
   if (e.target === $("player")) $("player").close();
 });
+PROJECTS[0].video = "assets/assets/videos/1.mp4";
 render(CATEGORIES[0]);
