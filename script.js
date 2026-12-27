@@ -2,10 +2,25 @@ const $ = id => document.getElementById(id);
 document.title = SITE.name + " — Video Editor";
 $("brand").textContent = SITE.name;
 $("service-title").textContent = SITE.serviceTitle;
-SITE.services.forEach(copy => {
+const serviceCopy = $("service-copy");
+const serviceEntries = SITE.services || [];
+const cardEntries = serviceEntries.every(copy => typeof copy === "string" && copy.includes(" | "));
+serviceCopy.classList.toggle("service-grid", cardEntries);
+serviceEntries.forEach(copy => {
   const p = document.createElement("p");
-  p.textContent = copy;
-  $("service-copy").append(p);
+  if (cardEntries) {
+    const split = copy.indexOf(" | ");
+    const card = document.createElement("article");
+    const title = document.createElement("h3");
+    card.className = "service-card";
+    title.textContent = copy.slice(0, split);
+    p.textContent = copy.slice(split + 3);
+    card.append(title, p);
+    serviceCopy.append(card);
+  } else {
+    p.textContent = copy;
+    serviceCopy.append(p);
+  }
 });
 $("best").textContent = SITE.best;
 $("bio").textContent = SITE.bio;

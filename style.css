@@ -51,3 +51,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
  .detail{padding:40px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Compact service cards */
+#services{padding:48px 0}
+#services h2{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em;margin-bottom:24px}
+#service-copy.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.service-card{min-width:0;background:#17191c;border:1px solid #282b30;border-radius:18px;padding:26px;transition:border-color .2s,background .2s}
+.service-card:hover{border-color:#424a55;background:#1b1e22}
+.service-card h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,2vw,29px);font-weight:600;letter-spacing:-.035em;line-height:1.2;margin:0 0 12px}
+#services .service-card p{font-size:16px;line-height:1.65;margin:0;color:var(--muted)}
+#services > p:last-child{font-size:15px;margin:22px 0 0;max-width:none}
+@media(max-width:900px){#service-copy.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.service-card{padding:22px}}
+@media(max-width:700px){#services{padding:36px 0}#service-copy.service-grid{grid-template-columns:1fr}.service-card h3{font-size:24px}}

@@ -4,9 +4,9 @@ const SITE = {
   "drive": "https://drive.google.com/drive/folders/1VSwyRS0728GCna5ppavm4FR5fTMW3HjU?usp=drive_link",
   "serviceTitle": "Video Editing Services",
   "services": [
-    "I'm a video editor working on both short-form and long-form videos.",
-    "My priority is to get your message to your audience through video, so they understand it, connect with you and keep watching, from the first cut to sound, color and the final export.",
-    "For Reels and Shorts, I use strong hooks, tight pacing, clean captions and sound design to get your message across in seconds. For longer videos like YouTube and podcasts, I focus on clear structure and steady rhythm so your audience stays till the end."
+    "Long-Form Video | Structured, engaging edits for YouTube, podcasts and longer content, with a clear story and steady rhythm.",
+    "Short-Form / Reels | High-retention Reels and Shorts with strong hooks, tight pacing, clean captions and sound design.",
+    "Motion Graphics | Custom animations, kinetic typography and polished visuals that bring your ideas to life."
   ],
   "best": "creators, brands, ads, YouTubers and podcasters.",
   "bio": "Hey! I'm a video editor from Uttar Pradesh, India. I started editing when I was 18 and have worked with a few clients, including traders, YouTubers, and gaming creators."
