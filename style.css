@@ -66,3 +66,26 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 
 /* Keep the About heading aligned with the Services heading. */
 #about h2{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em;margin-bottom:20px}
+
+/* Refined portfolio typography and spacing */
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.header{background:rgba(13,14,16,.82);-webkit-backdrop-filter:saturate(150%) blur(18px);backdrop-filter:saturate(150%) blur(18px);border-bottom-color:#ffffff12}
+.brand{font-size:21px;letter-spacing:-.045em;font-weight:650}
+nav{font-size:14px;gap:28px}
+nav a{transition:color .2s}
+.work{padding-top:45px}
+h1{font-weight:650;letter-spacing:-.055em}
+.filters{margin:30px 0 36px;gap:9px}
+.filters button{padding:11px 19px;border:1px solid #ffffff10;transition:background .2s,color .2s,border-color .2s}
+.filters button:hover:not([aria-pressed="true"]){background:#303238;border-color:#ffffff24}
+.grid{gap:36px 26px}
+.preview{border-radius:22px;border:1px solid #ffffff12;transition:border-color .22s,box-shadow .22s}
+.preview:hover{border-color:#ffffff38;box-shadow:0 9px 25px #0005}
+.play{width:48px;height:48px;background:#1119;backdrop-filter:blur(8px);transition:background .2s,color .2s}
+.card h3{font-weight:600;letter-spacing:-.025em;margin-top:13px}
+.detail{border-color:#ffffff12}
+#services h2,#about h2,#contact h2{font-weight:650;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em}
+.service-card{background:#16181b;border-color:#ffffff10;border-radius:22px}
+.service-card h3{font-family:inherit;font-size:clamp(21px,1.9vw,26px);font-weight:620;letter-spacing:-.035em}
+.text-link{color:var(--blue);text-decoration:none}.text-link:hover{text-decoration:underline}
+@media(max-width:700px){.work{padding-top:30px}.brand{font-size:20px}nav{gap:13px;font-size:13px}.filters{margin:24px 0 28px;gap:6px}.filters button{padding:9px 13px}.grid{gap:26px}.preview{border-radius:18px}}
