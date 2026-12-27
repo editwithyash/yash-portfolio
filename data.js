@@ -23,7 +23,7 @@ const CATEGORIES = [
 
 const PROJECTS = [
   {
-    "title": "ingggggghdsfhsdjf'",
+    "title": "motion graphics 02",
     "category": "Motion graphics",
     "thumbnail": "assets/motion.svg",
     "driveId": "1jz_AkR2xYYZmzYj71J-rLfbKZCFSFlW1",
