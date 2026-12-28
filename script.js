@@ -86,11 +86,16 @@ function render(category) {
   document.querySelectorAll("#filters button").forEach(b => {
     b.setAttribute("aria-pressed", String(b.textContent === category));
   });
+  const portraitFiles = new Set(["assets/preview-motion-01.mp4", "assets/preview-motion-02.mp4", "assets/preview-ai-edit.mp4", "assets/preview-sfx.mp4"]);
+  const verticalGrid = document.createElement("div"); verticalGrid.className = "portrait-grid";
+  const horizontalGrid = document.createElement("div"); horizontalGrid.className = "landscape-grid";
+  $("grid").append(verticalGrid, horizontalGrid);
   projects.forEach(p => {
     const card = document.createElement("article");
+    const isPortrait = portraitFiles.has(p.preview);
     card.className = "card";
     const button = document.createElement("button");
-    button.className = "preview";
+    button.className = "preview" + (isPortrait ? " portrait" : "");
     button.setAttribute("aria-label", "Play " + p.title);
     const img = document.createElement("img");
     img.src = p.thumbnail;
@@ -125,7 +130,7 @@ function render(category) {
     const title = document.createElement("h3");
     title.textContent = p.title;
     card.append(button, title);
-    $("grid").append(card);
+    (isPortrait ? verticalGrid : horizontalGrid).append(card);
   });
   syncPreviews();
 }
@@ -145,4 +150,5 @@ player.addEventListener("click", e => {
   if (e.target === player) player.close();
 });
 render(CATEGORIES[0]);
+
 
