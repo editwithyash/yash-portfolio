@@ -26,7 +26,7 @@ $("best").textContent = SITE.best;
 $("bio").textContent = SITE.bio;
 $("email").textContent = SITE.email;
 $("email").href = "mailto:" + SITE.email;
-$("drive").href = SITE.drive;
+
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9L6 21z"/></svg>';
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const visiblePreviews = new Set();
@@ -150,5 +150,6 @@ player.addEventListener("click", e => {
   if (e.target === player) player.close();
 });
 render(CATEGORIES[0]);
+
 
 
