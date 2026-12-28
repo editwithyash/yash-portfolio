@@ -22,10 +22,10 @@ h1{font-size:clamp(44px,5.2vw,76px);line-height:1.1;letter-spacing:-.065em;font-
 .card{min-width:0}
 .preview{display:block;position:relative;width:100%;aspect-ratio:1.65;border:0;padding:0;border-radius:20px;overflow:hidden;background:#191b20}
 .preview img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
-.preview:hover img{transform:scale(1.035)}
+
 .play{position:absolute;right:16px;bottom:16px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#141820b8;color:white;border:1px solid #ffffff45}
 .play svg{width:21px;height:21px;fill:currentColor}
-.preview:hover .play{background:white;color:#111}
+
 .card h3{font-size:17px;margin:17px 0 0;font-weight:700}
 .text-link{display:inline-block;margin-top:28px;text-decoration:underline;text-underline-offset:4px}
 .detail{border-top:1px solid #28292d;padding:64px 0;max-width:100%;scroll-margin-top:10px}
@@ -80,7 +80,7 @@ h1{font-weight:650;letter-spacing:-.055em}
 .filters button:hover:not([aria-pressed="true"]){background:#303238;border-color:#ffffff24}
 .grid{gap:36px 26px}
 .preview{border-radius:22px;border:1px solid #ffffff12;transition:border-color .22s,box-shadow .22s}
-.preview:hover{border-color:#ffffff38;box-shadow:0 9px 25px #0005}
+
 .play{width:48px;height:48px;background:#1119;backdrop-filter:blur(8px);transition:background .2s,color .2s}
 .card h3{font-weight:600;letter-spacing:-.025em;margin-top:13px}
 .detail{border-color:#ffffff12}
@@ -89,3 +89,24 @@ h1{font-weight:650;letter-spacing:-.055em}
 .service-card h3{font-family:inherit;font-size:clamp(21px,1.9vw,26px);font-weight:620;letter-spacing:-.035em}
 .text-link{color:var(--blue);text-decoration:none}.text-link:hover{text-decoration:underline}
 @media(max-width:700px){.work{padding-top:30px}.brand{font-size:20px}nav{gap:13px;font-size:13px}.filters{margin:24px 0 28px;gap:6px}.filters button{padding:9px 13px}.grid{gap:26px}.preview{border-radius:18px}}
+
+/* Portfolio card interaction */
+.card{position:relative;transition:transform 350ms cubic-bezier(.22,1,.36,1),opacity 350ms cubic-bezier(.22,1,.36,1),filter 350ms cubic-bezier(.22,1,.36,1)}
+.preview{transition:box-shadow 350ms cubic-bezier(.22,1,.36,1),border-color 350ms cubic-bezier(.22,1,.36,1)}
+.preview img,.preview video{transition:transform 350ms cubic-bezier(.22,1,.36,1)}
+.play{transition:transform 350ms cubic-bezier(.22,1,.36,1),background-color 350ms cubic-bezier(.22,1,.36,1)}
+.preview.portrait{aspect-ratio:9/16}
+@media(hover:hover){
+ .grid:has(.card:hover) .card:not(:hover){opacity:.7}
+ .card:hover{z-index:1;transform:translateY(-5px) scale(1.03);filter:brightness(1.08)}
+ .card:hover .preview{border-color:#ffffff55;box-shadow:0 18px 42px #000a}
+ .card:hover .preview img,.card:hover .preview video{transform:scale(1.04)}
+ .card:hover .play{background-color:#fff;color:#111;transform:scale(1.1)}
+}
+.grid:has(.preview:focus-visible) .card:not(:has(.preview:focus-visible)){opacity:.7}
+.card:has(.preview:focus-visible){z-index:1;transform:translateY(-5px) scale(1.03);filter:brightness(1.08)}
+.preview:focus-visible{border-color:#ffffff55;box-shadow:0 18px 42px #000a}
+.preview:focus-visible img,.preview:focus-visible video{transform:scale(1.04)}
+.preview:focus-visible .play{background-color:#fff;color:#111;transform:scale(1.1)}
+@media(prefers-reduced-motion:reduce){.card:hover,.card:has(.preview:focus-visible),.card:hover .preview img,.card:hover .preview video,.preview:focus-visible img,.preview:focus-visible video,.card:hover .play,.preview:focus-visible .play{transform:none!important}}
+

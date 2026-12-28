@@ -107,6 +107,7 @@ function render(category) {
       video.preload = "none";
       video.poster = p.thumbnail;
       video.src = p.preview || p.video;
+      video.addEventListener("loadedmetadata", () => button.classList.toggle("portrait", video.videoHeight > video.videoWidth));
       video.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
       video.setAttribute("aria-hidden", "true");
       video.addEventListener("error", () => {
@@ -144,3 +145,4 @@ player.addEventListener("click", e => {
   if (e.target === player) player.close();
 });
 render(CATEGORIES[0]);
+
