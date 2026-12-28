@@ -1,6 +1,6 @@
 const SITE = {
   "name": "EditWithYash",
-  "email": "iamyashdude@gmail.com",
+  "email": "yashwork9891@gmail.com",
   "drive": "https://drive.google.com/drive/folders/1VSwyRS0728GCna5ppavm4FR5fTMW3HjU?usp=drive_link",
   "serviceTitle": "Video Editing Services",
   "services": [
@@ -93,3 +93,4 @@ const PROJECTS = [
     "preview": "assets/preview-sfx.mp4"
   }
 ];
+
