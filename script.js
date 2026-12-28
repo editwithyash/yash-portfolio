@@ -25,7 +25,9 @@ serviceEntries.forEach(copy => {
 $("best").textContent = SITE.best;
 $("bio").textContent = SITE.bio;
 $("email").textContent = SITE.email;
-$("email").href = "mailto:" + SITE.email;
+$("email").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(SITE.email);
+$("email").target = "_blank";
+$("email").rel = "noopener noreferrer";
 
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9L6 21z"/></svg>';
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -150,6 +152,7 @@ player.addEventListener("click", e => {
   if (e.target === player) player.close();
 });
 render(CATEGORIES[0]);
+
 
 
 
