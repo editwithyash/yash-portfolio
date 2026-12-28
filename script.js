@@ -120,11 +120,11 @@ function render(category) {
         previewObserver?.unobserve(video);
         video.replaceWith(img);
       }, {once:true});
-      button.append(video, icon);
+      button.append(video);
       if (previewObserver) previewObserver.observe(video);
       else visiblePreviews.add(video);
     } else {
-      button.append(img, icon);
+      button.append(img);
     }
     button.addEventListener("click", () => showProject(p));
     const title = document.createElement("h3");
@@ -150,6 +150,7 @@ player.addEventListener("click", e => {
   if (e.target === player) player.close();
 });
 render(CATEGORIES[0]);
+
 
 
 
